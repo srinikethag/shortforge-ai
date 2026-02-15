@@ -1,0 +1,22 @@
+{
+  "job_id": "10fb03dd-e21e-4dec-92fe-116703d5d270",
+  "language": "kannada",
+  "topic_text": "Stub topic: The power of small habits",
+  "script_text": "This is a stub storytelling script. Replace with real LLM output.",
+  "script_preview": "This is a stub storytelling script. Replace with real LLM output.",
+  "prompt_version": "v1",
+  "llm_model": "gpt-4o-mini",
+  "temperature": 0.7,
+  "max_tokens": 2048,
+  "video_filename": "video_kannada_v1.mp4",
+  "output_path": "data/output/v1/10fb03dd-e21e-4dec-92fe-116703d5d270/video_kannada_v1.mp4",
+  "clip_paths": [
+    "data/temp/10fb03dd-e21e-4dec-92fe-116703d5d270/kannada/clips/clip_0.mp4",
+    "data/temp/10fb03dd-e21e-4dec-92fe-116703d5d270/kannada/clips/clip_1.mp4",
+    "data/temp/10fb03dd-e21e-4dec-92fe-116703d5d270/kannada/clips/clip_2.mp4",
+    "data/temp/10fb03dd-e21e-4dec-92fe-116703d5d270/kannada/clips/clip_3.mp4",
+    "data/temp/10fb03dd-e21e-4dec-92fe-116703d5d270/kannada/clips/clip_4.mp4"
+  ],
+  "created_at": "2026-02-14T11:53:55.067629+00:00",
+  "generation_duration_seconds": 0.0
+}

@@ -1,0 +1,23 @@
+{
+  "job_id": "b0d81da6-1b84-4bf3-96ee-161e88cd3ba3",
+  "topic": {
+    "id": "d4283e1f-c129-44b8-a065-31263514ddae",
+    "text": "Stub topic: The power of small habits",
+    "language": "hindi"
+  },
+  "script": {
+    "content": "This is a stub storytelling script. Replace with real LLM output.",
+    "language": "hindi",
+    "segment_count": 1
+  },
+  "language": "hindi",
+  "output_path": "data/output/b0d81da6-1b84-4bf3-96ee-161e88cd3ba3/video_hindi.mp4",
+  "clips_used": [
+    "data/temp/b0d81da6-1b84-4bf3-96ee-161e88cd3ba3/hindi/clips/clip_0.mp4",
+    "data/temp/b0d81da6-1b84-4bf3-96ee-161e88cd3ba3/hindi/clips/clip_1.mp4",
+    "data/temp/b0d81da6-1b84-4bf3-96ee-161e88cd3ba3/hindi/clips/clip_2.mp4",
+    "data/temp/b0d81da6-1b84-4bf3-96ee-161e88cd3ba3/hindi/clips/clip_3.mp4",
+    "data/temp/b0d81da6-1b84-4bf3-96ee-161e88cd3ba3/hindi/clips/clip_4.mp4"
+  ],
+  "video_path": "data/output/b0d81da6-1b84-4bf3-96ee-161e88cd3ba3/video_hindi.mp4"
+}
