@@ -19,62 +19,141 @@ class ScriptPromptBuilder(Protocol):
         """Prompt for generating storytelling script from topic. target_duration in seconds."""
         ...
 
+    def build_visual_keyword_prompt(self, topic: "Topic") -> str:
+        """Prompt for generating visual keywords for stock video search."""
+        ...
+
 
 class _V1PromptBuilder:
-    """v1: Hybrid Storytelling. Structured for stable subtitle/TTS timing."""
+    """v1.2: Smart Dramatic Hybrid – High retention, curiosity-driven."""
 
     def build_topic_prompt(self, language: str) -> str:
-        return f"""Generate exactly one short, engaging topic idea for a 30-60 second vertical short-form video.
-Language for the topic context: {language}.
-Reply with only the topic text, one line, no quotes, no numbering."""
+        return f"""Generate exactly ONE curiosity-driven topic idea for a high-retention vertical short-form video.
+
+        Language: {language}
+
+        Rules:
+        - Must feel surprising, bold, or thought-provoking.
+        - Avoid generic phrasing like "क्या आप जानते हैं".
+        - Make it feel scroll-stopping.
+        - One single line only.
+        - No quotes. No numbering.
+
+        Reply with only the topic text."""
+    
 
     def build_script_prompt(
-        self, topic: "Topic", language: str, target_duration: int = 60
+        self, topic: "Topic", language: str, target_duration: int = 45
     ) -> str:
-        return f"""Write a short storytelling script for a vertical short-form video (about {target_duration} seconds when read aloud).
+        return f"""Write a {target_duration}-second high-retention YouTube Shorts script.
 
-Topic: {topic.text}
-Language: {language}
+        Topic: {topic.text}
+        Language: {language}
 
-STRUCTURE RULES (follow exactly):
-- Return only plain text. No headings. No bullet points.
-- No introduction like "Here is your script" or similar.
-- Use 5–8 short sentences.
-- Put each sentence on a new line.
-- Conversational tone.
-- Emotional hook in the first sentence.
-- Light explanation in the middle.
-- Clear transformation or twist in the ending.
+        STRICT RULES:
+        - Do NOT start with generic curiosity questions.
+        - First line must be a strong pattern interrupt (surprising or contradictory statement).
+        - 6–8 lines only.
+        - One short sentence per line.
+        - No long descriptive listing.
+        - No textbook tone.
+        - No markdown.
+        - No numbering.
+        - No extra commentary.
 
-Do not add any extra text outside the script. No markdown, no numbering, no formatting markers. Reply with only the script lines."""
+        STRUCTURE:
+        Line 1: Pattern interrupt.
+        Line 2–3: Build curiosity and tension.
+        Line 4–5: Introduce contrast or unexpected angle.
+        Line 6: Reveal or twist.
+        Line 7–8: Strong reflective or emotional close.
+
+        Make it feel like a discovery unfolding.
+        Create emotional rhythm, not neutral explanation.
+
+        Return only the script lines."""
+
+    def build_visual_keyword_prompt(self, topic: "Topic") -> str:
+        return f"""Extract 3 to 6 short, concrete, English visual keywords suitable for stock video search.
+
+        Topic:
+        {topic.text}
+
+        Rules:
+        - English only
+        - Nouns or short noun phrases
+        - No explanation
+        - Comma separated
+        - Avoid abstract words
+        - Focus on visual elements
+
+        Example:
+        brain, aging person, thinking face, time lapse, psychology
+
+        Reply with only comma-separated keywords."""
 
 
 class _V2PromptBuilder:
-    """v2: Pure Emotional. Short punchy lines, high tension."""
+    """v2.2: High Shock Emotional – Punchy, dramatic, scroll-stopping."""
 
     def build_topic_prompt(self, language: str) -> str:
-        return f"""Generate exactly one short, high-impact topic idea for a 30-60 second vertical short-form video.
-Language for the topic context: {language}.
-Reply with only the topic text, one line, no quotes, no numbering."""
+        return f"""Generate exactly ONE bold, high-impact topic idea for a viral short-form video.
 
-    def build_script_prompt(
-        self, topic: "Topic", language: str, target_duration: int = 60
-    ) -> str:
-        return f"""Write a short emotional script for a vertical short-form video (about {target_duration} seconds when read aloud).
-
-Topic: {topic.text}
 Language: {language}
 
-STRUCTURE RULES (follow exactly):
-- Strong shock opening.
-- High tension buildup.
-- Short punchy sentences.
-- 6–10 lines max.
-- No explanations.
-- Put each sentence on a new line.
-- No extra commentary.
+Rules:
+- Must feel shocking or emotionally intense.
+- Avoid generic phrasing.
+- One line only.
+- No quotes.
+- No numbering.
 
-Do not add any extra text outside the script. No markdown, no numbering, no formatting markers. Reply with only the script lines."""
+Reply with only the topic text."""
+    
+
+    def build_script_prompt(
+        self, topic: "Topic", language: str, target_duration: int = 45
+    ) -> str:
+        return f"""Write a {target_duration}-second dramatic, high-energy YouTube Shorts script.
+
+        Topic: {topic.text}
+        Language: {language}
+
+        STRICT RULES:
+        - First line must stop scrolling immediately.
+        - 6–10 very short lines.
+        - One sentence per line.
+        - Build tension quickly.
+        - Include one strong twist.
+        - Avoid explanation-heavy tone.
+        - No listing style.
+        - No markdown.
+        - No numbering.
+        - No extra commentary.
+
+        Make it bold, mysterious, and emotionally intense.
+        Keep sentences sharp and punchy.
+
+        Return only the script lines."""
+
+    def build_visual_keyword_prompt(self, topic: "Topic") -> str:
+        return f"""Extract 3 to 6 short, concrete, English visual keywords suitable for stock video search.
+
+        Topic:
+        {topic.text}
+
+        Rules:
+        - English only
+        - Nouns or short noun phrases
+        - No explanation
+        - Comma separated
+        - Avoid abstract words
+        - Focus on visual elements
+
+        Example:
+        brain, aging person, thinking face, time lapse, psychology
+
+        Reply with only comma-separated keywords."""
 
 
 _REGISTRY: dict[str, type] = {

@@ -12,6 +12,10 @@ from providers.translation.base import StubTranslationProvider
 from providers.tts.base import StubTTSProvider
 from providers.tts.elevenlabs_provider import ElevenLabsProvider
 from providers.video.base import StubVideoAssemblerProvider
+from providers.tts.openai_tts_provider import OpenAITTSProvider
+from providers.video.moviepy_assembler import MoviePyAssemblerProvider
+from providers.stock.pexels_provider import PexelsStockProvider
+
 
 if TYPE_CHECKING:
     from domain.interfaces import (
@@ -25,11 +29,11 @@ if TYPE_CHECKING:
 
 # Registry: provider name (from env) -> implementation class
 LLM_REGISTRY: dict[str, type] = {"base": StubLLMProvider, "openai": OpenAIProvider}
-TTS_REGISTRY: dict[str, type] = {"base": StubTTSProvider, "elevenlabs": ElevenLabsProvider}
+TTS_REGISTRY: dict[str, type] = {"base": StubTTSProvider, "elevenlabs": ElevenLabsProvider, "openai": OpenAITTSProvider}
 TRANSLATION_REGISTRY: dict[str, type] = {"base": StubTranslationProvider}
-STOCK_REGISTRY: dict[str, type] = {"base": StubStockVideoProvider}
+STOCK_REGISTRY: dict[str, type] = {"base": StubStockVideoProvider, "pexels": PexelsStockProvider}
 SUBTITLE_REGISTRY: dict[str, type] = {"base": StubSubtitleEngineProvider}
-VIDEO_ASSEMBLER_REGISTRY: dict[str, type] = {"base": StubVideoAssemblerProvider}
+VIDEO_ASSEMBLER_REGISTRY: dict[str, type] = {"base": StubVideoAssemblerProvider, "moviepy": MoviePyAssemblerProvider}
 
 
 @dataclass
@@ -57,7 +61,7 @@ def build_providers(config: Config) -> ProviderBag:
         llm=llm_cls(config),
         translation=trans_cls(),
         tts=tts_cls(config),
-        stock=stock_cls(),
+        stock=stock_cls(config),
         subtitle=sub_cls(),
-        video_assembler=vid_cls(),
+        video_assembler=vid_cls(config),
     )

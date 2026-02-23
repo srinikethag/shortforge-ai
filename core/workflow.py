@@ -79,8 +79,10 @@ def run_workflow(config: Config, providers: ProviderBag) -> None:
         audio_path = audio.path
 
         clips_dir = str(base / "clips")
+        visual_query = providers.llm.generate_visual_keywords(topic)
+        logger.info("Visual keyword query: %s", visual_query)
         clips = providers.stock.fetch_clips(
-            topic.text, count=config.stock_clip_count, output_dir=clips_dir
+            visual_query, count=config.stock_clip_count, output_dir=clips_dir
         )
         clip_paths = [c.path for c in clips]
 

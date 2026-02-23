@@ -140,3 +140,14 @@ class OpenAIProvider(LLMProvider):
         except Exception as e:
             self._logger.exception("generate_script: failure")
             raise
+
+    def generate_visual_keywords(self, topic: Topic) -> str:
+        self._check_api_allowed()
+        version = self._config.script_prompt_version
+        builder = PromptFactory.get(version)
+        prompt = builder.build_visual_keyword_prompt(topic)
+
+        self._logger.info("generate_visual_keywords: model=%s", self._config.openai_model)
+
+        content = self._call_completion(prompt)
+        return _trim_response(content)

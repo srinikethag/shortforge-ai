@@ -7,3 +7,9 @@ elevenlabs>=1.0.0
 # Minimal for other providers (add when implementing):
 # requests for stock APIs
 # moviepy for video assembly
+moviepy
+
+requests
+
+
+python-dotenv

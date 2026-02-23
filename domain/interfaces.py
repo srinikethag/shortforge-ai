@@ -25,6 +25,11 @@ class LLMProvider(ABC):
     def generate_script(self, topic: Topic, language: str) -> Script:
         """Generate storytelling script from topic in the given language."""
         ...
+    
+    @abstractmethod
+    def generate_visual_keywords(self, topic: Topic) -> str:
+        """Generate 3-6 short English keywords suitable for stock video search."""
+        ...
 
 
 class TranslationProvider(ABC):
